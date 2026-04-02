@@ -1,0 +1,4 @@
+CREATE TABLE IncomeBases (
+    Id INT IDENTITY PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL
+);

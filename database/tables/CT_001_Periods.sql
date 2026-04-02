@@ -1,0 +1,13 @@
+CREATE TABLE Periods (
+    Id INT IDENTITY PRIMARY KEY,
+    [Year] INT NOT NULL,
+    [Month] INT NOT NULL
+);
+
+ALTER TABLE Periods
+ADD CONSTRAINT CK_Period_Month CHECK ([Month] BETWEEN 1 AND 12);
+GO
+
+ALTER TABLE Periods
+ADD CONSTRAINT UQ_Period UNIQUE ([Year], [Month]);
+GO
