@@ -1,0 +1,11 @@
+USE PersonalFinanceDB
+
+ALTER TABLE Products ADD UserId INT NOT NULL;
+
+ALTER TABLE Products
+ADD CONSTRAINT FK_Products_Users
+FOREIGN KEY (UserId) REFERENCES Users(Id);
+
+ALTER TABLE Products
+ADD CreatedAt DATETIME NOT NULL DEFAULT GETDATE();
+  

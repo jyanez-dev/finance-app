@@ -1,0 +1,12 @@
+USE PersonalFinanceDB
+
+ALTER TABLE Categories ADD UserId INT NOT NULL;
+
+ALTER TABLE Categories
+ADD CONSTRAINT FK_Categories_Users
+FOREIGN KEY (UserId) REFERENCES Users(Id);
+
+ALTER TABLE Categories
+ADD CreatedAt DATETIME NOT NULL DEFAULT GETDATE();
+  
+

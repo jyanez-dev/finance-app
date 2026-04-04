@@ -1,0 +1,14 @@
+USE PersonalFinanceDB
+
+ALTER TABLE IncomeBases ADD UserId INT NOT NULL;
+
+ALTER TABLE IncomeBases
+ADD CONSTRAINT FK_IncomeBases_Users
+FOREIGN KEY (UserId) REFERENCES Users(Id);
+
+ALTER TABLE IncomeBases
+ADD CreatedAt DATETIME NOT NULL DEFAULT GETDATE();
+
+
+
+  

@@ -1,0 +1,11 @@
+USE PersonalFinanceDB
+
+ALTER TABLE Transactions ADD UserId INT NOT NULL;
+
+ALTER TABLE Transactions
+ADD CONSTRAINT FK_Transactions_Users
+FOREIGN KEY (UserId) REFERENCES Users(Id);
+
+ALTER TABLE Transactions
+ADD CreatedAt DATETIME NOT NULL DEFAULT GETDATE();
+  
